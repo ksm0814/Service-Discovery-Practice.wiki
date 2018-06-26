@@ -34,8 +34,10 @@ etcd는 키와 밸류 형탱의 저장소를 단순 제공하지만 consul은 �
 
 
 *참고자료*
-https://technologyconversations.com/2015/09/08/service-discovery-zookeeper-vs-etcd-vs-consul/ (서비스 디스커버리 : 툴들 비)
+https://technologyconversations.com/2015/09/08/service-discovery-zookeeper-vs-etcd-vs-consul/ (서비스 디스커버리 : 툴들 비교)
 
 https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/ (마이크로서비스 아키텍처 안의 서비스 디스커버리)
+
+https://sreeninet.wordpress.com/2016/04/17/service-discovery-with-consul/ (consul example)
 
 https://www.consul.io/intro/index.html
