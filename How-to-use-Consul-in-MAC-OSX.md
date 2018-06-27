@@ -9,7 +9,7 @@ https://www.consul.io/downloads.html에 접속한다.
 
 OS별로 나눠서 다운받을 수 있고 다운로드 받은 파일을 실행시켜주면 알아서 설치해준다.
 
-![](Service-Discovery-Practice/consul1.png)
+![](https://github.com/ksm0814/Service-Discovery-Practice/blob/master/consul1.png)
 
 <h1>Consul에서 agent 실행</h1>
 
@@ -85,4 +85,5 @@ sudo chown -R 계정:계정 /data/consul /data/consul-ui /etc/consul.d
 
 이런식의 로그가 보이면 성공이다!
 
+![](https://github.com/ksm0814/Service-Discovery-Practice/blob/master/consul2.png)
 Ui의 서비스 탭에 가도 같은 내용을 볼 수 있다. 
