@@ -11,13 +11,19 @@ OS별로 나눠서 다운받을 수 있고 다운로드 받은 파일을 실행�
 
 ![](https://github.com/ksm0814/Service-Discovery-Practice/blob/master/consul1.png)
 
+잘 실행되는지 확인하려면 `consul -v` 를 쳐서 버전을 확인해보자.
+
+만약 그런 command가 없다는식으로 나오면 profile이나 bash 파일에 PATH를 잘 등록하지 못한것이다.
+
 <h1>Consul에서 agent 실행</h1>
 
 > https://www.consul.io/docs/internals/architecture.html 아키텍처에 대한 친절한? 설명을 해준 홈페이지
 
 consul은 agent라는게 반드시 실행되어야 한다. 그리고 이 agent는 클러스터의 일부가 되는 모든 노드들에서 반드시 돌아가야 한다고 한다.
 
-consul agent를 실행하기 위해서는 몇가지 설정이 필요한데 우선 데이터와 설정파일이 들어갈 폴더를 만들어준다.
+consul agent를 실행하기 위해 몇가지 설정을 해주자!
+
+## 1. 데이터와 설정파일이 들어갈 폴더를 만들어준다.
 
 `
 sudo mkdir -p /data/consul`
@@ -33,13 +39,13 @@ sudo mkdir -p /data/consul`
 
 .d로 네이밍 된것은 설정파일을 위한 저장소라고 생각하면 된다.
 
-그리고 암호화를 위한 키를 생성해줘야 한다.
+## 2. 암호화를 위한 키를 생성해줘야 한다.
 
 `consul keygen`
 
 나온 키값을 복사해둔다.
 
-/etc/consul.d/server에다가 config 파일을 만들어준다
+## 3. /etc/consul.d/server에다가 config 파일을 만들어준다
 
 `vim /etc/consul.d/server/config.json`
 
@@ -59,6 +65,8 @@ sudo mkdir -p /data/consul`
 
 이제 agent를 실행할 준비가 다 됐다.
 
+## 4. Consul agent 실행
+
 `consul agent -dev -config-dir="/etc/consul.d" &`
 
 이렇게 하면 consul agent가 시작되면서 꽤 많은 로그들을 보여준다. 
@@ -69,6 +77,7 @@ sudo mkdir -p /data/consul`
 
 여기까지 잘 됐다면 성공!
 
+---
 <h1>Consul에서 서비스 등록하기<h1>
 
 서비스를 등록하기 위해 서버를 띄울건데 내가 띄울 서버는 nodejs로 만든 아주아주 간단한 hello world 서비스다. 그냥 켜면 hello world만 출력될뿐인 목적상실 서버다.
@@ -87,3 +96,10 @@ sudo mkdir -p /data/consul`
 
 ![](https://github.com/ksm0814/Service-Discovery-Practice/blob/master/consul2.png)
 Ui의 서비스 탭에 가도 같은 내용을 볼 수 있다. 
+
+---
+### NEXT STEP
+
+1. 레지스트리에 서비스 등록을 해봤으면 취소도 당연히 해야한다!
+
+2. 서비스의 헬스체킹을 어떻게 하고 consul 내부가 어떻게 이루어져있는지 더 자세히 본다.
