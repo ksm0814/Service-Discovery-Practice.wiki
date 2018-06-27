@@ -20,13 +20,13 @@ consul은 agent라는게 반드시 실행되어야 한다. 그리고 이 agent�
 consul agent를 실행하기 위해서는 몇가지 설정이 필요한데 우선 데이터와 설정파일이 들어갈 폴더를 만들어준다.
 
 `
-sudo mkdir -p /data/consul
+sudo mkdir -p /data/consul`
 
-sudo mkdir -p /data/consul-ui
+`sudo mkdir -p /data/consul-ui`
 
-sudo mkdir -p /etc/consul.d/server
+`sudo mkdir -p /etc/consul.d/server`
 
-sudo chown -R 계정:계정 /data/consul /data/consul-ui /etc/consul.d
+`sudo chown -R 계정:계정 /data/consul /data/consul-ui /etc/consul.d
 `
 
 '계정'에 권한을 부여할 계정을 입력해주면 된다.
