@@ -13,10 +13,15 @@ agent 시작 후 외부 서비스를 등록하는 법은 다음과 같다.
 - 외부 서비스를 curl로 요청해서 service로 등록하는 방법 : curl -X PUT -d '{"Datacenter":"dc1", "Node":"naver", "Address":"www.naver.com", "Service":{"Service":"shop", "Port":80}}' 요청보낼주소
 
 
+
+
+
 ---
+
+![server-side](http://microservices.io/i/servicediscovery/server-side-discovery.jpg)
+
 > Suppose you have service B which is used by service A. Service B (like most services in SOA) is actually a cluster of applications of type B. Service A requires to use one of the nodes of cluster B, yet the cluster of B nodes is dynamic. i.e. B nodes are created and terminated, depending on the load on the overall B service. Now, we would like service A to communicate with a live B node every time it needs to use service B. In order to do so, we will use the service-discovery tool to provide us, at any given time, an address of one of the live B nodes.
 
 오늘 읽은것중 마음에 들었던 서비스 디스커버리에 대한 설명
-
 
 
