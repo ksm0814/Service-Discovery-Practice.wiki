@@ -23,7 +23,10 @@ server-side 패턴은 클라이언트가 로드 밸런서를 통해 서비스에
 
 서비스 레지스트리는 etcd, consul , ZooKeeper 등이 있다.
  
-etcd는 키와 밸류 형탱의 저장소를 단순 제공하지만 consul은 서비스 디스커버리와 헬스 체킹 기능을 더 제공한다.  Consul은 서버 노드와 클라이언트를 연결하는 더 풍부한 기능의 가십 시스템뿐만 아니라 여러 데이터 센터에 대한 기본 지원을 제공합니다.
+유레카는 다른 서버에 클라이언트를 복사할때 보장을 못해준다고 한다. consuldms Raft protocol을 사용하기에 강력한 일관성을 보장한다.
+etcd는 고가용성, 강력한 일관성에 분산형 키밸류 저장소를 저장하지만 디스커버리 시스템을 따로 구축해야 한다고 한다.
+그리고 헬스 체킹에 대한 지원이 consul이 더 폭넓다. 여러 데이터 센터에 대한 기본 지원이 더 좋다 하는데 그건 아직 잘 모르겠다.
+
 
 
 ![consul](https://technologyconversations.files.wordpress.com/2015/09/consul-registrator-consul-template2.png)
